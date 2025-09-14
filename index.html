@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediChat | فريق الخدمة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctor-admin-panel.css">
+    <link rel="stylesheet" href="css/doctor-form.css">
+</head>
+<body>
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            <div class="admin-btn" onclick="showAdminDashboard()">
+                <i class="fas fa-user-md"></i>
+                <span data-lang="admin-dashboard">لوحة المشرفين</span>
+            </div>
+            <div class="superadmin-btn" onclick="showSuperAdminDashboard()">
+                <i class="fas fa-user-cog"></i>
+                <span data-lang="superadmin-dashboard">لوحة المسؤول</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الثابت -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="menu-btn" onclick="toggleSidebar()">
+                    <div class="menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <a href="#" class="nav-logo">MediChat</a>
+            </div>
+            
+            <div class="nav-center">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن خدمة أو طبيب..." data-lang-placeholder="search-placeholder">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-btn" id="homeBtn">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text" data-lang="home">الرئيسية</span>
+                </button>
+                <div class="language-dropdown">
+                    <button class="nav-btn" id="langBtn" onclick="toggleLanguageDropdown()">
+                        <i class="fas fa-language"></i>
+                        <span class="nav-text" id="currentLang">العربية</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content" id="languageDropdown">
+                        <a href="#" onclick="changeLanguage('ar')">العربية</a>
+                        <a href="#" onclick="changeLanguage('en')">English</a>
+                        <a href="#" onclick="changeLanguage('fr')">Français</a>
+                        <a href="#" onclick="changeLanguage('es')">Español</a>
+                    </div>
+                </div>
+                <button class="nav-btn contact-btn" id="contactBtn">
+                    <i class="fas fa-headset"></i>
+                    <span class="nav-text" data-lang="contact">اتصل بنا</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="content-wrapper">
+        <!-- الهيدر الرئيسي -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="team-text" data-lang="team">فريق</div>
+                    <h1 class="elegant-title">
+                        <span class="highlight">MediChat</span>
+                    </h1>
+                </div>
+            </div>
+        </header>
+        
+        <!-- المحتوى الرئيسي -->
+        <main class="container" id="mainScreen">
+            <div class="doctors-container" id="doctorsContainer">
+                <!-- سيتم عرض الأطباء هنا -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- شاشة الطبيب -->
+    <div class="second-screen" id="secondScreen">
+        <button class="back-btn" onclick="goToMain()">
+            <i class="fas fa-arrow-right"></i>
+            <span data-lang="back">الرجوع</span>
+        </button>
+        <div class="screen-content">
+            <div class="profile-display">
+                <div class="profile-large-img" id="profileLargeImg"></div>
+                <h2 id="screenTitle" data-lang="doctor-name">اسم المختص</h2>
+                <div class="specialty" id="screenSpecialty" data-lang="doctor-specialty">التخصص</div>
+            </div>
+            <p id="screenText" data-lang="doctor-bio">هنا سيتم عرض محتوى الخدمة المحددة...</p>
+            <button class="call-btn" onclick="startVideoCall()">
+                <i class="fas fa-video"></i>
+                <span data-lang="call">اتصال فيديو</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- شاشة الدفع -->
+    <div class="payment-screen" id="paymentScreen">
+        <button class="back-btn payment-back-btn" onclick="goToMain()">
+            <i class="fas fa-arrow-right"></i>
+            <span data-lang="home">الرئيسية</span>
+        </button>
+        <button class="continue-btn" onclick="goToProfile()">
+            <i class="fas fa-arrow-left"></i>
+            <span data-lang="continue">متابعة</span>
+        </button>
+        
+        <div class="payment-container">
+            <h2 data-lang="payment">إتمام عملية الدفع</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-tabs">
+                    <button class="tab-btn active" data-tab="credit-card" data-lang="credit-card">بطاقة بنكية</button>
+                    <button class="tab-btn" data-tab="paypal" data-lang="paypal">باي بال</button>
+                </div>
+                
+                <div class="tab-content active" id="credit-card">
+                    <form class="payment-form" id="creditCardForm" onsubmit="payWithCreditCard(event)">
+                        <div class="form-group">
+                            <label for="card-number" data-lang="card-number">رقم البطاقة</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" data-lang-placeholder="card-number-placeholder" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry-date" data-lang="expiry-date">تاريخ الانتهاء</label>
+                                <input type="text" id="expiry-date" placeholder="MM/YY" data-lang-placeholder="expiry-date-placeholder" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-name" data-lang="card-name">اسم حامل البطاقة</label>
+                            <input type="text" id="card-name" placeholder="اسمك كما هو على البطاقة" data-lang-placeholder="card-name-placeholder" required>
+                        </div>
+                        
+                        <button type="submit" class="confirm-btn" data-lang="confirm-payment">تأكيد الدفع</button>
+                    </form>
+                </div>
+                
+                <div class="tab-content" id="paypal">
+                    <form class="payment-form" id="paypalForm" onsubmit="payWithPaypal(event)">
+                        <div class="form-group">
+                            <label for="paypal-email" data-lang="paypal-email">البريد الإلكتروني الخاص بحساب باي بال</label>
+                            <input type="email" id="paypal-email" placeholder="example@example.com" data-lang-placeholder="paypal-email-placeholder" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paypal-password" data-lang="paypal-password">كلمة المرور</label>
+                            <input type="password" id="paypal-password" placeholder="كلمة المرور" data-lang-placeholder="paypal-password-placeholder" required>
+                        </div>
+                        
+                        <button type="submit" class="confirm-btn paypal-btn">
+                            <i class="fab fa-cc-paypal"></i> <span data-lang="confirm-payment">تأكيد الدفع</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة مكالمة الفيديو -->
+    <div class="video-call-container" id="videoCallContainer">
+        <div class="video-call-box">
+            <div class="video-header">
+                <h3 id="callDoctorName" data-lang="call-with">مكالمة مع الطبيب</h3>
+                <button class="end-call-btn" onclick="endVideoCall()">
+                    <i class="fas fa-phone-slash"></i> <span data-lang="end-call">إنهاء المكالمة</span>
+                </button>
+            </div>
+            
+            <div class="video-remote">
+                <iframe id="jitsiIframe" allow="camera; microphone; fullscreen"></iframe>
+                <div class="video-overlay" id="waitingMessage">
+                    <i class="fas fa-user-clock"></i>
+                    <p data-lang="loading">جاري تحميل غرفة الفيديو...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- لوحة تحكم المشرفين -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <div class="dashboard-header">
+            <button class="back-btn" onclick="goToMain()">
+                <i class="fas fa-arrow-right"></i>
+                <span data-lang="home">الرئيسية</span>
+            </button>
+            <h2 data-lang="admin-dashboard">لوحة تحكم المشرفين</h2>
+            <button class="add-doctor-btn" onclick="showAddDoctorForm()">
+                <i class="fas fa-plus"></i>
+                <span data-lang="add-doctor">إضافة طبيب</span>
+            </button>
+        </div>
+        
+        <!-- قسم البحث الجديد -->
+        <div class="search-section">
+            <h3 data-lang="search-patient">بحث عن مريض</h3>
+            <div class="search-box">
+                <input type="text" id="patientSearch" placeholder="ابحث باسم المريض..." data-lang-placeholder="search-patient-placeholder">
+                <button class="search-btn" onclick="searchPatient()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+        
+        <div class="doctors-list" id="doctorsList">
+            <!-- سيتم ملؤها بالجافاسكريبت -->
+        </div>
+        
+        <div class="doctor-control-panel" id="doctorControlPanel" style="display: none;">
+            <!-- لوحة تحكم الطبيب الجديدة -->
+        </div>
+
+        <!-- خلفية نموذج إضافة الطبيب -->
+        <div class="doctor-form-overlay" id="doctorFormOverlay" style="display: none;" onclick="hideAddDoctorForm()"></div>
+        
+        <!-- نموذج إضافة طبيب جديد -->
+        <div class="add-doctor-form" id="addDoctorForm" style="display: none;" onclick="event.stopPropagation()">
+            <div class="form-header">
+                <button class="form-close-btn" onclick="hideAddDoctorForm()" title="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3><i class="fas fa-user-md"></i> إضافة طبيب جديد</h3>
+                <p>املأ المعلومات الأساسية للطبيب الجديد</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> الاسم بالعربية</label>
+                        <input type="text" id="new-doctor-name-ar" placeholder="د. أحمد محمد">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> الاسم بالإنجليزية</label>
+                        <input type="text" id="new-doctor-name-en" placeholder="Dr. Ahmed Mohamed">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-stethoscope"></i> التخصص بالعربية</label>
+                        <input type="text" id="new-doctor-specialty-ar" placeholder="طب الأسرة">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-stethoscope"></i> التخصص بالإنجليزية</label>
+                        <input type="text" id="new-doctor-specialty-en" placeholder="Family Medicine">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="new-doctor-email" placeholder="doctor@medichat.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <input type="tel" id="new-doctor-phone" placeholder="0123456789">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label><i class="fas fa-file-text"></i> نبذة عن الطبيب</label>
+                    <textarea id="new-doctor-bio" placeholder="اكتب نبذة مختصرة عن الطبيب وخبراته..." rows="4"></textarea>
+                </div>
+                
+                <!-- قسم الخبرة -->
+                <div class="form-section">
+                    <h4><i class="fas fa-briefcase"></i> الخبرة المهنية</h4>
+                    <div id="experienceContainer">
+                        <div class="experience-item">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>المنصب</label>
+                                    <input type="text" class="exp-position" placeholder="طبيب أسرة">
+                                </div>
+                                <div class="form-group">
+                                    <label>المؤسسة</label>
+                                    <input type="text" class="exp-company" placeholder="مستشفى الملك فهد">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>من سنة</label>
+                                    <input type="number" class="exp-start" placeholder="2020" min="1990" max="2025">
+                                </div>
+                                <div class="form-group">
+                                    <label>إلى سنة</label>
+                                    <input type="number" class="exp-end" placeholder="2024" min="1990" max="2025">
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>وصف المهام</label>
+                                <textarea class="exp-description" placeholder="وصف مختصر للمهام والمسؤوليات..." rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> إضافة خبرة أخرى
+                    </button>
+                </div>
+                
+                <!-- قسم التعليم -->
+                <div class="form-section">
+                    <h4><i class="fas fa-graduation-cap"></i> التعليم والمؤهلات</h4>
+                    <div id="educationContainer">
+                        <div class="education-item">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الدرجة العلمية</label>
+                                    <input type="text" class="edu-degree" placeholder="بكالوريوس الطب والجراحة">
+                                </div>
+                                <div class="form-group">
+                                    <label>التخصص</label>
+                                    <input type="text" class="edu-major" placeholder="طب الأسرة">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الجامعة</label>
+                                    <input type="text" class="edu-university" placeholder="جامعة الملك سعود">
+                                </div>
+                                <div class="form-group">
+                                    <label>سنة التخرج</label>
+                                    <input type="number" class="edu-year" placeholder="2018" min="1990" max="2025">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addEducation()">
+                        <i class="fas fa-plus"></i> إضافة مؤهل آخر
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> صورة الطبيب</label>
+                    <input type="file" id="new-doctor-image" accept="image/*">
+                    <small>اختياري - سيتم استخدام صورة افتراضية إذا لم تحدد</small>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button class="cancel-btn" onclick="hideAddDoctorForm()">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+                <button class="save-btn" onclick="addNewDoctorWithDetails()" id="saveDoctorBtn">
+                    <i class="fas fa-save"></i> حفظ الطبيب
+                </button>
+            </div>
+            
+            <!-- رسالة الحالة -->
+            <div class="status-message" id="doctorFormStatus" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- لوحة تحكم المسؤول -->
+    <div class="superadmin-dashboard" id="superadminDashboard" style="display: none;">
+        <div class="dashboard-header">
+            <button class="back-btn" onclick="goToMain()">
+                <i class="fas fa-arrow-right"></i>
+                <span data-lang="home">الرئيسية</span>
+            </button>
+            <h2 data-lang="superadmin-dashboard">لوحة تحكم المسؤول</h2>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="activeCalls">0</div>
+                    <div class="stat-title" data-lang="active-calls">مكالمات نشطة</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalRevenue">$0</div>
+                    <div class="stat-title" data-lang="total-revenue">إجمالي الأرباح</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-title" data-lang="users">المستخدمون</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cash-container">
+            <h3 data-lang="site-wallet">محفظة الموقع</h3>
+            <div class="cash-amount" id="cashAmount">$0</div>
+            <button class="withdraw-btn" onclick="withdrawCash()" data-lang="withdraw">سحب الأموال</button>
+        </div>
+    </div>
+    
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 data-lang="about">من نحن</h3>
+                <p data-lang="about-text">منصة MediChat توفر خدمات طبية عن بُعد عبر فريق من الأخصائيين المعتمدين، نسعى لتقديم رعاية صحية بجودة عالية.</p>
+            </div>
+            
+            <div class="footer-contact" id="contactSection">
+                <h3 data-lang="contact">تواصل معنا</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 0123456789</li>
+                    <li><i class="fas fa-envelope"></i> info@medichat.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-lang="location">مراكش، المغرب</span></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h3 data-lang="follow">تابعنا</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>© 2025 MediChat. <span data-lang="rights">جميع الحقوق محفوظة</span></p>
+        </div>
+    </footer>
+
+    <!-- عنصر مخفي لرفع الصور -->
+    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+    
+    <!-- نافذة التأكيد -->
+    <div class="notification-overlay" id="notificationOverlay" style="display: none;">
+        <div class="notification-box">
+            <div class="notification-icon" id="notificationIcon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="notification-content">
+                <h3 id="notificationTitle">تم بنجاح!</h3>
+                <p id="notificationMessage">تمت العملية بنجاح!</p>
+            </div>
+            <button class="notification-close" onclick="hideNotification()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- مكتبة Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- ملف تكوين Supabase -->
+    <script src="js/supabase-config.js"></script>
+    <!-- مدير قاعدة البيانات -->
+    <script src="js/db-manager.js"></script>
+    <!-- سكريبت JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

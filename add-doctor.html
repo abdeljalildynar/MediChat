@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة طبيب جديد - MediChat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctor-admin-panel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="nav-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة</span>
+                </button>
+                <h1 class="page-title">إضافة طبيب جديد</h1>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-btn save-all-btn" onclick="addNewDoctor()">
+                    <i class="fas fa-plus"></i>
+                    <span>إضافة الطبيب</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوى الصفحة -->
+    <div class="admin-container">
+        <!-- معلومات الطبيب الأساسية -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-user-md"></i> المعلومات الأساسية</h2>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>الاسم بالعربية</label>
+                    <input type="text" id="nameAr" placeholder="د. أحمد محمد">
+                </div>
+                
+                <div class="form-group">
+                    <label>الاسم بالإنجليزية</label>
+                    <input type="text" id="nameEn" placeholder="Dr. Ahmed Mohamed">
+                </div>
+                
+                <div class="form-group">
+                    <label>التخصص بالعربية</label>
+                    <input type="text" id="specialtyAr" placeholder="أخصائي طب الأسرة">
+                </div>
+                
+                <div class="form-group">
+                    <label>التخصص بالإنجليزية</label>
+                    <input type="text" id="specialtyEn" placeholder="Family Medicine Specialist">
+                </div>
+                
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="doctor@medichat.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="phone" placeholder="0123456789">
+                </div>
+                
+                <div class="form-group">
+                    <label>سنوات الخبرة</label>
+                    <input type="number" id="experience" min="0" max="50" placeholder="10">
+                </div>
+                
+                <div class="form-group">
+                    <label>التقييم</label>
+                    <input type="number" id="rating" min="1" max="5" step="0.1" placeholder="4.8">
+                </div>
+
+                <div class="form-group">
+                    <label>السعر (ريال)</label>
+                    <input type="number" id="price" min="50" max="1000" placeholder="200">
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <label>النبذة التعريفية بالعربية</label>
+                <textarea id="bioAr" rows="4" placeholder="اكتب نبذة عن الطبيب باللغة العربية..."></textarea>
+            </div>
+            
+            <div class="form-group full-width">
+                <label>النبذة التعريفية بالإنجليزية</label>
+                <textarea id="bioEn" rows="4" placeholder="Write doctor's bio in English..."></textarea>
+            </div>
+        </div>
+
+        <!-- الصور -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-images"></i> الصور</h2>
+            </div>
+            
+            <div class="images-grid">
+                <div class="image-upload-group">
+                    <label>صورة الملف الشخصي</label>
+                    <div class="image-preview" id="profileImagePreview">
+                        <img id="profileImg" src="https://i.pravatar.cc/150?img=1" alt="صورة الطبيب">
+                        <div class="image-overlay">
+                            <button type="button" onclick="document.getElementById('profileImageInput').click()">
+                                <i class="fas fa-camera"></i>
+                                تغيير الصورة
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- الخبرة العملية -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-briefcase"></i> الخبرة العملية</h2>
+                <button class="add-btn" onclick="addExperience()">
+                    <i class="fas fa-plus"></i> إضافة خبرة
+                </button>
+            </div>
+            
+            <div id="experienceContainer">
+                <!-- سيتم ملؤها بالجافاسكريبت -->
+            </div>
+        </div>
+
+        <!-- التعليم -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> التعليم والمؤهلات</h2>
+                <button class="add-btn" onclick="addEducation()">
+                    <i class="fas fa-plus"></i> إضافة مؤهل
+                </button>
+            </div>
+            
+            <div id="educationContainer">
+                <!-- سيتم ملؤها بالجافاسكريبت -->
+            </div>
+        </div>
+
+        <!-- التخصصات -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-stethoscope"></i> التخصصات</h2>
+            </div>
+            
+            <div class="specializations-editor">
+                <div class="form-group">
+                    <label>التخصصات بالعربية (مفصولة بفاصلة)</label>
+                    <input type="text" id="specializationsAr" placeholder="طب الأسرة, الطب الباطني, طب الأطفال">
+                </div>
+                
+                <div class="form-group">
+                    <label>التخصصات بالإنجليزية (مفصولة بفاصلة)</label>
+                    <input type="text" id="specializationsEn" placeholder="Family Medicine, Internal Medicine, Pediatrics">
+                </div>
+            </div>
+        </div>
+
+        <!-- اللغات -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-language"></i> اللغات</h2>
+            </div>
+            
+            <div class="languages-editor">
+                <div class="form-group">
+                    <label>اللغات (مفصولة بفاصلة)</label>
+                    <input type="text" id="languages" placeholder="العربية, الإنجليزية, الفرنسية">
+                </div>
+            </div>
+        </div>
+
+        <!-- حالة النشاط -->
+        <div class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-toggle-on"></i> حالة النشاط</h2>
+            </div>
+            
+            <div class="status-controls">
+                <div class="toggle-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="isActive" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">الطبيب نشط ومتاح للاستشارات</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التأكيد -->
+    <div class="confirmation-overlay" id="confirmationOverlay" style="display: none;">
+        <div class="confirmation-box">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>تم إضافة الطبيب بنجاح!</h3>
+            <p>تم إضافة الطبيب الجديد إلى النظام.</p>
+            <button class="confirm-btn" onclick="hideConfirmation()">موافق</button>
+        </div>
+    </div>
+    
+    <script src="js/add-doctor.js"></script>
+</body>
+</html>

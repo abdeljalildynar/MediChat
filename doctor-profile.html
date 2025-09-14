@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - MediChat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctor-profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button class="menu-btn" onclick="toggleSidebar()">
+                    <div class="menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <a href="index.html" class="nav-logo">MediChat</a>
+            </div>
+            
+            <div class="nav-center">
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث عن طبيب..." data-lang-placeholder="search-placeholder">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-btn" id="homeBtn" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i>
+                    <span data-lang="home">الرئيسية</span>
+                </button>
+                
+                <div class="language-dropdown">
+                    <button class="nav-btn" onclick="toggleLanguageDropdown()">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">العربية</span>
+                    </button>
+                    <div class="dropdown-content" id="languageDropdown">
+                        <a href="#" onclick="changeLanguage('ar')">العربية</a>
+                        <a href="#" onclick="changeLanguage('en')">English</a>
+                        <a href="#" onclick="changeLanguage('fr')">Français</a>
+                        <a href="#" onclick="changeLanguage('es')">Español</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            <div class="admin-btn" onclick="showAdminDashboard()">
+                <i class="fas fa-user-md"></i>
+                <span data-lang="admin-dashboard">لوحة تحكم المشرفين</span>
+            </div>
+            <div class="superadmin-btn" onclick="showSuperAdminDashboard()">
+                <i class="fas fa-crown"></i>
+                <span data-lang="superadmin-dashboard">لوحة تحكم المسؤول</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوى الصفحة -->
+    <div class="content-wrapper">
+        <!-- الملف الشخصي للطبيب -->
+        <div class="doctor-profile-container" id="doctorProfileContainer">
+            <!-- صورة الغلاف -->
+            <div class="cover-photo" id="coverPhoto">
+            </div>
+
+            <!-- معلومات الطبيب الأساسية -->
+            <div class="profile-header">
+                <div class="profile-picture-container">
+                    <div class="profile-picture" id="profilePicture">
+                    </div>
+                    <div class="online-status" id="onlineStatus">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="doctor-name" id="doctorName">د. أحمد محمد</h1>
+                    <p class="doctor-specialty" id="doctorSpecialty">طب الأسرة</p>
+                    <div class="doctor-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <span id="doctorRating">4.8</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span id="patientCount">250+</span>
+                            <span data-lang="patients">مريض</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="experience">10</span>
+                            <span data-lang="years-experience">سنوات خبرة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="action-btn primary" onclick="startVideoCall()">
+                        <i class="fas fa-video"></i>
+                        <span data-lang="video-call">مكالمة فيديو</span>
+                    </button>
+                    <button class="action-btn secondary" onclick="makePayment()">
+                        <i class="fas fa-credit-card"></i>
+                        <span data-lang="payment">الدفع</span>
+                    </button>
+                    <button class="action-btn" onclick="bookAppointment()">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span data-lang="book-appointment">حجز موعد</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويبات المحتوى -->
+            <div class="profile-tabs">
+                <button class="tab-button active" data-tab="about" onclick="switchProfileTab('about')">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-lang="about">نبذة</span>
+                </button>
+                <button class="tab-button" data-tab="experience" onclick="switchProfileTab('experience')">
+                    <i class="fas fa-briefcase"></i>
+                    <span data-lang="experience">الخبرة</span>
+                </button>
+                <button class="tab-button" data-tab="education" onclick="switchProfileTab('education')">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-lang="education">التعليم</span>
+                </button>
+                <button class="tab-button" data-tab="reviews" onclick="switchProfileTab('reviews')">
+                    <i class="fas fa-star"></i>
+                    <span data-lang="reviews">التقييمات</span>
+                </button>
+                <button class="tab-button" data-tab="schedule" onclick="switchProfileTab('schedule')">
+                    <i class="fas fa-calendar"></i>
+                    <span data-lang="schedule">المواعيد</span>
+                </button>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div class="profile-content">
+                <!-- تبويب نبذة -->
+                <div class="tab-content active" id="about">
+                    <div class="content-card">
+                        <h3 data-lang="about-doctor">نبذة عن الطبيب</h3>
+                        <p id="doctorBio">طبيب أسرة معتمد متخصص في تشخيص وعلاج الأمراض الشائعة والمزمنة. يقدم استشارات طبية شاملة لجميع أفراد الأسرة باستخدام أحد�� الطرق العلاجية والتقنيات الطبية الحديثة.</p>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 data-lang="specializations">التخصص</h3>
+                        <div class="specializations-list" id="specializationsList">
+                            <span class="specialization-tag">طب الأسرة</span>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 data-lang="languages">اللغات</h3>
+                        <div class="languages-list" id="languagesList">
+                            <span class="language-tag">العربية</span>
+                            <span class="language-tag">الإنجليزية</span>
+                            <span class="language-tag">الفرنسية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب الخبرة -->
+                <div class="tab-content" id="experience">
+                    <div class="content-card">
+                        <h3><i class="fas fa-briefcase"></i> ملخص الخبرة</h3>
+                        <div class="experience-summary">
+                            <div class="experience-highlight">
+                                <div class="experience-years">
+                                    <span class="years-number" id="experienceYears">10</span>
+                                    <span class="years-text">سنوات خبرة</span>
+                                </div>
+                                <div class="experience-description" id="experienceDescription">
+                                    متخصص في طب الأسرة والطب الباطني مع خبرة واسعة في علاج الأمراض المزمنة
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 data-lang="work-experience">الخبرة العملية</h3>
+                        <div class="experience-timeline" id="experienceTimeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2020 - الآن</div>
+                                <div class="timeline-content">
+                                    <h4>طبيب أسرة أول - مستشفى الملك فهد</h4>
+                                    <p>إدارة وعلاج المرضى في قسم طب الأسرة، تقديم الاستشارات الطبية الشاملة</p>
+                                    <div class="experience-details">
+                                        <ul>
+                                            <li>تشخيص وعلاج أكثر من 2000 حالة سنوياً</li>
+                                            <li>إدارة فريق طبي مكون من 8 أطباء مقيمين</li>
+                                            <li>تطوير برامج الرعاية الصحية الوقائية</li>
+                                            <li>المشاركة في البحوث الطبية والمؤتمرات العلمية</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2015 - 2020</div>
+                                <div class="timeline-content">
+                                    <h4>طبيب مقيم - مستشفى الجامعة</h4>
+                                    <p>التدريب في مختلف الأقسام الطبية واكتساب الخبرة العملية</p>
+                                    <div class="experience-details">
+                                        <ul>
+                                            <li>التدريب في أقسام الطب الباطني والجراحة</li>
+                                            <li>المناوبات الطبية في قسم الطوارئ</li>
+                                            <li>المشاركة في العمليات الجراحية البسيطة</li>
+                                            <li>إعداد التقارير الطبية والبحثية</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2013 - 2015</div>
+                                <div class="timeline-content">
+                                    <h4>طبيب امتياز - مجمع الملك فيصل الطبي</h4>
+                                    <p>فترة الامتياز والتدريب العملي في مختلف التخصصات الطبية</p>
+                                    <div class="experience-details">
+                                        <ul>
+                                            <li>التدريب في أقسام الأطفال وأمراض النساء</li>
+                                            <li>العمل في عيادات الطب النفسي والعصبي</li>
+                                            <li>المشاركة في برامج التثقيف الصحي</li>
+                                            <li>إجراء الفحوصات الطبية الأولية</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب التعليم -->
+                <div class="tab-content" id="education">
+                    <div class="content-card">
+                        <h3 data-lang="education-background">الخلفية التعليمية</h3>
+                        <div class="education-list" id="educationList">
+                            <div class="education-item">
+                                <div class="education-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="education-details">
+                                    <h4>دكتوراه في الطب - جامعة الملك سعود</h4>
+                                    <p>2009 - 2015</p>
+                                    <p>تخصص طب الأسرة والمجتمع</p>
+                                </div>
+                            </div>
+                            <div class="education-item">
+                                <div class="education-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="education-details">
+                                    <h4>البورد السعودي لطب الأسرة</h4>
+                                    <p>2018</p>
+                                    <p>شهادة معتمدة من الهيئة السعودية للتخصصات الصحية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب التقييمات -->
+                <div class="tab-content" id="reviews">
+                    <div class="content-card">
+                        <h3 data-lang="patient-reviews">تقييمات المرضى</h3>
+                        <div class="reviews-summary">
+                            <div class="rating-overview">
+                                <div class="rating-score">4.8</div>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="rating-count">من 127 تقييم</div>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list" id="reviewsList">
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">م</div>
+                                    <div class="reviewer-details">
+                                        <h5>محمد أحمد</h5>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">طبيب ممتاز ومتفهم، شرح لي حالتي بوضوح وقدم العلاج المناسب. أنصح بزيارته.</p>
+                                <div class="review-date">منذ أسبوع</div>
+                            </div>
+                            
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">س</div>
+                                    <div class="reviewer-details">
+                                        <h5>سارة علي</h5>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">خدمة ممتازة ووقت انتظار قصير. الطبيب محترف جداً في التعامل.</p>
+                                <div class="review-date">منذ أسبوعين</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب المواعيد -->
+                <div class="tab-content" id="schedule">
+                    <div class="content-card">
+                        <h3 data-lang="available-times">الأوقات المتاحة</h3>
+                        <div class="schedule-calendar" id="scheduleCalendar">
+                            <div class="calendar-header">
+                                <button class="calendar-nav" onclick="previousWeek()">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <h4 id="currentWeek">الأسبوع الحالي</h4>
+                                <button class="calendar-nav" onclick="nextWeek()">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-days" id="calendarDays">
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مكالمة الفيديو -->
+    <div class="video-call-container" id="videoCallContainer">
+        <div class="video-call-box">
+            <div class="video-header">
+                <h3 id="callDoctorName" data-lang="call-with">مكالمة مع الطبيب</h3>
+                <button class="end-call-btn" onclick="endVideoCall()">
+                    <i class="fas fa-phone-slash"></i> <span data-lang="end-call">إنهاء المكالمة</span>
+                </button>
+            </div>
+            
+            <div class="video-remote">
+                <iframe id="jitsiIframe" allow="camera; microphone; fullscreen"></iframe>
+                <div class="video-overlay" id="waitingMessage">
+                    <i class="fas fa-user-clock"></i>
+                    <p data-lang="loading">جاري تحميل غرفة الفيديو...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- عناصر مخفية لرفع الصور -->
+    <input type="file" id="coverPhotoUpload" accept="image/*" style="display: none;">
+    <input type="file" id="profilePictureUpload" accept="image/*" style="display: none;">
+
+    <!-- مكتبة Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- ملف تكوين Supabase -->
+    <script src="js/supabase-config.js"></script>
+    <script src="js/doctor-profile-updated.js"></script>
+</body>
+</html>
