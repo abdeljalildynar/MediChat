@@ -24,7 +24,7 @@
                 <i class="fas fa-user-md"></i>
                 <span data-lang="admin-dashboard">لوحة المشرفين</span>
             </div>
-            <div class="superadmin-btn" onclick="showSuperAdminDashboard()">
+            <div class="superadmin-btn" onclick="showSuperAdminPanel()">
                 <i class="fas fa-user-cog"></i>
                 <span data-lang="superadmin-dashboard">لوحة المسؤول</span>
             </div>
@@ -386,54 +386,7 @@
         </div>
     </div>
     
-    <!-- لوحة تحكم المسؤول -->
-    <div class="superadmin-dashboard" id="superadminDashboard" style="display: none;">
-        <div class="dashboard-header">
-            <button class="back-btn" onclick="goToMain()">
-                <i class="fas fa-arrow-right"></i>
-                <span data-lang="home">الرئيسية</span>
-            </button>
-            <h2 data-lang="superadmin-dashboard">لوحة تحكم المسؤول</h2>
-        </div>
-        
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-video"></i>
-                </div>
-                <div class="stat-info">
-                    <div class="stat-value" id="activeCalls">0</div>
-                    <div class="stat-title" data-lang="active-calls">مكالمات نشطة</div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-dollar-sign"></i>
-                </div>
-                <div class="stat-info">
-                    <div class="stat-value" id="totalRevenue">$0</div>
-                    <div class="stat-title" data-lang="total-revenue">إجمالي الأرباح</div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="stat-info">
-                    <div class="stat-value" id="totalUsers">0</div>
-                    <div class="stat-title" data-lang="users">المستخدمون</div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="cash-container">
-            <h3 data-lang="site-wallet">محفظة الموقع</h3>
-            <div class="cash-amount" id="cashAmount">$0</div>
-            <button class="withdraw-btn" onclick="withdrawCash()" data-lang="withdraw">سحب الأموال</button>
-        </div>
-    </div>
+
     
     <!-- الفوتر -->
     <footer class="site-footer">

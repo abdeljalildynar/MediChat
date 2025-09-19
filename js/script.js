@@ -134,11 +134,14 @@ const siteStats = {
 let currentLanguage = 'ar';
 let currentDoctorIndex = 0;
 
-// تحديث الإحصائيات
+// تحديث الإحصائيات من localStorage فقط
 function updateStats() {
-    siteStats.totalRevenue = confirmedPayments.reduce((sum, payment) => sum + payment.amount, 0);
-    siteStats.activeCalls = doctors.filter(doctor => doctor.activeCall).length;
-    siteStats.totalUsers = doctors.length;
+    const savedDoctors = JSON.parse(localStorage.getItem('medichat_doctors') || '[]');
+    const savedPayments = JSON.parse(localStorage.getItem('medichat_payments') || '[]');
+    
+    siteStats.totalRevenue = savedPayments.reduce((sum, payment) => sum + payment.amount, 0);
+    siteStats.activeCalls = savedDoctors.filter(doctor => doctor.activeCall).length;
+    siteStats.totalUsers = savedDoctors.length;
     siteStats.cashAmount = siteStats.totalRevenue;
     
     const totalRevenueEl = document.getElementById('totalRevenue');
@@ -215,7 +218,6 @@ function goToMain() {
     mainScreen.style.display = 'flex';
     document.getElementById('paymentScreen').style.display = 'none';
     document.getElementById('adminDashboard').style.display = 'none';
-    document.getElementById('superadminDashboard').style.display = 'none';
     document.getElementById('videoCallContainer').style.display = 'none';
 }
 
@@ -324,6 +326,21 @@ function showSuperAdminDashboard() {
     updateStats();
 }
 
+// دالة لوحة المسؤول المتقدمة
+function showSuperAdminPanel() {
+    window.location.href = 'super-admin-panel.html';
+}
+
+// دالة سحب الأموال
+function withdrawCash() {
+    const cashAmount = document.getElementById('cashAmount');
+    if (cashAmount) {
+        showNotification('تم سحب الأموال بنجاح', 'تم تحويل المبلغ إلى حسابك البنكي');
+        cashAmount.textContent = '$0';
+        localStorage.setItem('medichat_payments', JSON.stringify([]));
+    }
+}
+
 function displayDoctorsList() {
     const doctorsList = document.getElementById('doctorsList');
     if (!doctorsList) return;
@@ -418,6 +435,7 @@ function showAddDoctorForm() {
 window.toggleDoctorStatus = toggleDoctorStatus;
 window.showAddDoctorPanel = showAddDoctorPanel;
 window.showAddDoctorForm = showAddDoctorForm;
+window.showSuperAdminPanel = showSuperAdminPanel;
 
 function showNotification(title, message, type = 'success') {
     const overlay = document.getElementById('notificationOverlay');
@@ -497,6 +515,11 @@ function initSite() {
         }
     }
     
+    // حفظ المدفوعات في localStorage إذا لم تكن موجودة
+    if (!localStorage.getItem('medichat_payments')) {
+        localStorage.setItem('medichat_payments', JSON.stringify(confirmedPayments));
+    }
+    
     // تحديث الإحصائيات
     updateStats();
     
@@ -555,14 +578,7 @@ function selectDoctor(doctorId) {
     document.getElementById('paymentScreen').style.display = 'block';
 }
 
-// العودة للشاشة الرئيسية
-function goToMain() {
-    document.getElementById('mainScreen').style.display = 'flex';
-    document.getElementById('paymentScreen').style.display = 'none';
-    document.getElementById('adminDashboard').style.display = 'none';
-    document.getElementById('superadminDashboard').style.display = 'none';
-    document.getElementById('videoCallContainer').style.display = 'none';
-}
+
 
 // وظائف المكالمة
 function toggleMute() {
@@ -607,5 +623,21 @@ function changeLanguage(lang) {
 // جعل دالة تغيير اللغة متاحة عالمياً
 window.changeLanguage = changeLanguage;
 
+// ربط زر اتصل بنا مع قسم التواصل في الفوتر
+function scrollToContact() {
+    const contactSection = document.getElementById('contactSection');
+    if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
 // تشغيل الموقع عند تحميل الصفحة
-document.addEventListener('DOMContentLoaded', initSite);
+document.addEventListener('DOMContentLoaded', function() {
+    initSite();
+    
+    // ربط زر اتصل بنا
+    const contactBtn = document.getElementById('contactBtn');
+    if (contactBtn) {
+        contactBtn.addEventListener('click', scrollToContact);
+    }
+});
